@@ -97,3 +97,12 @@ test("no page, script, or note names the old host: the worksheets moved to works
     assert.match(read(file), /<meta property="og:url" content="https:\/\/worksheets\.hearthandwit\.com\//, file + ": its own address in the link preview");
   }
 });
+
+// The no-AI line (owner, 2026-12-18). It is true because the scripts make no network call at all (the test above
+// bans every way to make one), so nothing can reach an AI service; this pins the words and the date that moved with them.
+test("the privacy page says the tools have no AI features and send nothing to any AI service, dated December 18, 2026", () => {
+  const html = read("privacy/index.html");
+  assert.match(html, /<li>The worksheet tools have no AI features and send nothing to any AI service\. There is no chatbot and no AI chat\.<\/li>/);
+  assert.match(html, /<p class="meta">Last updated December 18, 2026\.<\/p>/);
+  assert.equal(html.split("Last updated ").length - 1, 1, "one Last updated line");
+});
