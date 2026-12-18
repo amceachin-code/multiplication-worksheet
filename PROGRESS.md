@@ -1,5 +1,16 @@
 # Progress
 
+## 2026-12-18 (No AI on the privacy page)
+
+### Changes
+
+- The privacy page's short version has a new bullet: "The worksheet tools have no AI features and send nothing to any AI service. There is no chatbot and no AI chat." Its Last updated line moved from November 2 to December 18, 2026. PR #6, merged and live.
+- Why it is true: the pages are static and a search of every page and script found no network call and no AI code; `tests/privacy.test.js` already bans every way to make a network call. The page says nothing about how pictures or words were made, since that is not established.
+- Decision (owner): the claim goes on all three privacy pages (the Math Hound app's, the pilot's, and this one) and the hearthandwit.com site.
+- Tests: 65 pass; one new test pins the sentence and the date.
+- Files touched: `privacy/index.html`, `tests/privacy.test.js`.
+- Next: nothing open here.
+
 ## 2026-11-06 (Worksheets favicon)
 
 ### Changes

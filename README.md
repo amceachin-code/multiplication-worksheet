@@ -95,6 +95,7 @@ How the key stays right:
 - The pages collect nothing. There are no accounts, sign-ins, cookies, ads, analytics, or tracking, and no forms. The tool never asks for names or other personal details: Name and Date are blank lines on the paper.
 - Settings are saved only in the visitor's own browser (localStorage). The Answer key switch is never saved.
 - The pages load everything, fonts included, from this site. They contact no other site.
+- The tools have no AI features and send nothing to any AI service; the privacy page says so and a test pins the words.
 - The privacy page has a short version for teachers and families and a longer one for district admin and IT staff: https://worksheets.hearthandwit.com/privacy/ (the file is `privacy/index.html`). All three worksheet pages link to it at the bottom of the settings panel.
 - For Clever, add the tool as a plain link or bookmark in the Clever Portal. It needs no SSO, rostering, or LTI. A web filter only needs to allow worksheets.hearthandwit.com.
 
