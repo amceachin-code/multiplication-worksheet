@@ -20,10 +20,15 @@
      readable column, not the worksheet pages' panel and paper. -->
 <link rel="stylesheet" href="../worksheet.css">
 <style>
+/* The column is a white sign board on the sky, like the worksheet pages' panel. */
 .doc {
   max-width: 44rem;
-  margin: 0 auto;
-  padding: 40px 24px 64px;
+  margin: 24px auto 72px;
+  padding: 32px 32px 40px;
+  background: var(--surface);
+  border: var(--edge-board);
+  border-radius: var(--radius-board);
+  box-shadow: var(--lip);
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -48,7 +53,7 @@
 .doc a { color: var(--blue); }
 .doc code {
   font-size: 0.92em;
-  background: var(--surface);
+  background: var(--wall);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 1px 5px;
@@ -56,16 +61,16 @@
 }
 /* The short version, set apart so a parent or teacher can stop there. */
 .short {
-  background: var(--surface);
+  background: var(--wall);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 18px 22px 8px;
 }
 .short h2 { margin-top: 0; padding-top: 0; border-top: 0; }
 .doc .meta { color: var(--muted); font-size: 0.88rem; }
-@media (max-width: 820px) { .doc { padding: 28px 16px 48px; } }
+@media (max-width: 820px) { .doc { margin: 12px 12px 64px; padding: 24px 16px 32px; } }
 @media print {
-  .doc { max-width: none; padding: 0; }
+  .doc { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; }
   .doc a { color: inherit; }
 }
 </style>
