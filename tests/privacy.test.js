@@ -106,3 +106,14 @@ test("the privacy page says the tools have no AI features and send nothing to an
   assert.match(html, /<p class="meta">Last updated December 18, 2026\.<\/p>/);
   assert.equal(html.split("Last updated ").length - 1, 1, "one Last updated line");
 });
+
+test("the privacy page sends readers to Math Hound, not the old web game", () => {
+  // The old web game lives at timestables.hearthandwit.com. Its privacy page is
+  // also Math Hound's (the App Store's privacy link), so only that page may be
+  // linked there; the app itself is named Math Hound and linked on hearthandwit.com.
+  const html = read("privacy/index.html");
+  assert.match(html, /<a href="https:\/\/hearthandwit\.com\/math-hound\/">Math Hound<\/a> app has a <a href="https:\/\/timestables\.hearthandwit\.com\/privacy\/">page of its own<\/a>/);
+  const oldSite = [...html.matchAll(/href="(https:\/\/timestables\.hearthandwit\.com\/[^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(oldSite)], ["https://timestables.hearthandwit.com/privacy/"]);
+  assert.doesNotMatch(html, /Times Tables Games/);
+});
