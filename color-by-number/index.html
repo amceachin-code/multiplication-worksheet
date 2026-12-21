@@ -28,13 +28,13 @@ select {
   font-size: 1rem;
   color: var(--text);
   background: var(--field);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: var(--edge-tag);
+  border-radius: var(--radius-field);
   padding: 8px 10px;
   width: 100%;
   min-width: 0;
 }
-select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+select:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
 /* The color key: one row per color, each on one line: a swatch, the color's
    name, then its answers. Sizes in em follow the key's font size, which
@@ -75,7 +75,7 @@ select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .cbn-labels [data-part="answer"] { font-weight: 700; }
 </style>
 </head>
-<body>
+<body data-house="cbn">
 <div class="app">
   <aside class="panel">
     <div class="brand">

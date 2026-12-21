@@ -17,89 +17,128 @@
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("fonts/atkinson-hyperlegible-400.woff2") format("woff2"); }
 @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("fonts/atkinson-hyperlegible-700.woff2") format("woff2"); }
 
+/* Colors and shapes come from Math Hound's look (timestables repo, ios/look/look.css),
+   so the worksheets read as part of the same street: the sky and grass behind
+   everything, ink edges on anything built, the lip under anything pressable,
+   and each page painted in its house's color. Light only, like the app. Change
+   a color here and run the tests: tests/look.test.js checks every text pair. */
 :root {
-  --desk: #e7ecf2;
-  --surface: #f6f8fb;
-  --text: #17202b;
-  --muted: #586473;
-  --line: #c9d2dd;
+  /* Ground: the app's morning sky and its grass and hedge line. Drawings only, never under small text. */
+  --sky-top: #a9dcf7;
+  --sky-low: #e9f6fd;
+  --grass: #7dbd72;
+  --hedge: #5fa657;
+  --surface: #ffffff;   /* tags, fields, buttons, and the privacy page's column */
+  --text: #17202b;      /* the app's ink */
+  --muted: #3f4a59;     /* secondary text; 7 to 1 or better on white and every wall */
+  --line: #c9d2dd;      /* soft hairlines inside a board, decoration only */
   --field: #ffffff;
-  --pencil: #f5c13e;
-  --pencil-ink: #2a2206;
-  --blue: #2c5ba6;
+  --pencil: #f5c13e;    /* the yellow of the app's one next thing: Print */
+  --pencil-ink: #17202b;
+  --blue: #2c5ba6;      /* links and the focus ring */
   --error: #b42318;
-  /* Paper stays paper in both themes. */
+  /* The house: its roof color names the page and fills chosen options, and its wall is the board.
+     Each page picks one with data-house on <body> (the rules below); the times house is the default. */
+  --on-roof: #ffffff;
+  /* Edges, corners, and lips, as in the app: a sign board has a 4 px ink edge, a pressable part 3 px, a tag or field 2 px. */
+  --edge-board: 4px solid var(--text);
+  --edge: 3px solid var(--text);
+  --edge-tag: 2px solid var(--text);
+  --radius-board: 22px;
+  --radius-press: 18px;
+  --radius-field: 12px;
+  --radius-tag: 10px;
+  --lip-size: 5px;
+  --lip: 0 var(--lip-size) 0 var(--text);
+  --lip-small: 0 3px 0 var(--text);
+  /* Paper stays paper. */
   --paper: #ffffff;
   --ink: #111111;
-  --rule: #9aa3ad;
   --font-sheet: "Andika", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --font-ui: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --desk: #0f141b;
-    --surface: #161d26;
-    --text: #e4e9ef;
-    --muted: #98a4b2;
-    --line: #2b3542;
-    --field: #0f141b;
-    --pencil: #f5c13e;
-    --pencil-ink: #2a2206;
-    --blue: #8eb2ef;
-    --error: #ff8f86;
-    color-scheme: dark;
-  }
-}
+/* The three houses, with the app's roof and wall pairs. Color by Number has no
+   house in the app, so it borrows Plus and Minus green (the owner's pick, 2026-12-20). */
+/* The times house is also the default, for the privacy page. */
+:root, [data-house="mul"] { --roof: #2c5ba6; --wall: #edf3fc; }
+[data-house="div"] { --roof: #6a4fa3; --wall: #f3effb; }
+[data-house="cbn"] { --roof: #16733d; --wall: #eaf6ee; }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* The street: sky fading down to the low sky, then a hedge line and a band of
+   grass along the bottom of the window. Fixed, so the grass stays at the foot of
+   the screen while the sheets scroll past it. */
 body {
-  background: var(--desk);
+  background:
+    linear-gradient(transparent calc(100% - 44px), var(--hedge) calc(100% - 44px), var(--hedge) calc(100% - 36px), var(--grass) calc(100% - 36px)) fixed,
+    linear-gradient(var(--sky-top), var(--sky-low) 70%) fixed;
   color: var(--text);
   font: 15px/1.45 var(--font-ui);
 }
 
 .app {
   display: grid;
-  grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 350px) minmax(0, 1fr);
+  gap: 24px;
+  --app-pad: 20px;
+  padding: var(--app-pad);
   min-height: 100vh;
 }
 
 /* ---------- Settings panel ---------- */
+/* The panel is the house's sign board: its wall color inside a 4 px ink edge,
+   with the lip under it, standing on the sky. It stays in view while the
+   sheets scroll, and scrolls inside itself when it is taller than the window. */
 .panel {
-  background: var(--surface);
-  border-right: 1px solid var(--line);
-  padding: 28px 24px 32px;
+  background: var(--wall);
+  border: var(--edge-board);
+  border-radius: var(--radius-board);
+  box-shadow: var(--lip);
+  padding: 0 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
   position: sticky;
-  top: 0;
-  height: 100vh;
+  top: var(--app-pad);
+  /* The window less the room above and below, and the lip under the board. */
+  height: calc(100vh - 2 * var(--app-pad) - var(--lip-size));
   overflow-y: auto;
+}
+/* The roof: the house color behind the page's name, edge to edge across the
+   board's top, as the roofs carry the operation on the app's Home. */
+.brand {
+  margin: 0 -20px;
+  padding: 20px 20px 16px;
+  background: var(--roof);
+  color: var(--on-roof);
+  border-bottom: var(--edge-board);
 }
 .brand h1 {
   font-family: var(--font-sheet);
   font-weight: 700;
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   line-height: 1.15;
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   text-wrap: balance;
 }
-.brand p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.brand p { margin: 0; font-size: 0.92rem; }
 
 form { display: flex; flex-direction: column; gap: 20px; }
 fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-legend {
-  font-size: 0.74rem;
+/* Sign tags, ink on white like the app's name tags: a section's name, and the
+   "Worksheet 1" or "Answer key 1" name above each sheet. */
+legend, .page-label {
+  font-family: var(--font-sheet);
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding: 0;
-  margin-bottom: 8px;
+  color: var(--text);
+  background: var(--surface);
+  border: var(--edge-tag);
+  border-radius: var(--radius-tag);
+  padding: 1px 10px;
 }
+legend { font-size: 1.05rem; margin-bottom: 8px; }
 label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
@@ -108,23 +147,23 @@ input[type="text"], input[type="number"] {
   font-size: 1rem;
   color: var(--text);
   background: var(--field);
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: var(--edge-tag);
+  border-radius: var(--radius-field);
   padding: 8px 10px;
   width: 100%;
   min-width: 0;
   font-variant-numeric: tabular-nums;
 }
 input:focus-visible, button:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
 }
 input[aria-invalid="true"] { border-color: var(--error); }
 .hint { font-size: 0.82rem; color: var(--muted); }
 .err { font-size: 0.82rem; color: var(--error); }
 
 /* Answer key switch: a checkbox drawn as an on/off switch. Colors follow the
-   times table page's segmented control: field color when off, text color when on. */
+   segmented control: white when off, the house color when on. */
 label.switch { flex-direction: row; align-items: center; gap: 10px; cursor: pointer; }
 .switch input {
   appearance: none;
@@ -134,7 +173,7 @@ label.switch { flex-direction: row; align-items: center; gap: 10px; cursor: poin
   width: 40px;
   height: 24px;
   margin: 0;
-  border: 1px solid var(--line);
+  border: var(--edge-tag);
   border-radius: 12px;
   background: var(--field);
   cursor: pointer;
@@ -143,16 +182,16 @@ label.switch { flex-direction: row; align-items: center; gap: 10px; cursor: poin
 .switch input::before {
   content: "";
   position: absolute;
-  top: 3px;
-  left: 3px;
+  top: 2px;
+  left: 2px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
   background: var(--muted);
   transition: transform 0.15s;
 }
-.switch input:checked { background: var(--text); border-color: var(--text); }
-.switch input:checked::before { background: var(--surface); transform: translateX(16px); }
+.switch input:checked { background: var(--roof); }
+.switch input:checked::before { background: var(--on-roof); transform: translateX(16px); }
 
 /* Segmented control (radio buttons drawn as one bar), like the Layout choice
    on both pages (two options) and the times table page's "Times-table number
@@ -162,8 +201,8 @@ label.switch { flex-direction: row; align-items: center; gap: 10px; cursor: poin
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: var(--edge-tag);
+  border-radius: var(--radius-field);
   overflow: hidden;
 }
 .seg label { position: relative; display: block; }
@@ -176,37 +215,46 @@ label.switch { flex-direction: row; align-items: center; gap: 10px; cursor: poin
   background: var(--field);
   cursor: pointer;
 }
-.seg label + label span { border-left: 1px solid var(--line); }
-.seg input:checked + span { background: var(--text); color: var(--surface); font-weight: 700; }
-.seg input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.seg label + label span { border-left: var(--edge-tag); }
+.seg input:checked + span { background: var(--roof); color: var(--on-roof); font-weight: 700; }
+.seg input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: -5px; }
 
 .summary {
   font-size: 0.88rem;
   color: var(--muted);
-  border-top: 1px solid var(--line);
+  border-top: 2px dashed var(--text);
   padding-top: 16px;
   margin: 0;
 }
 .summary strong { color: var(--text); font-variant-numeric: tabular-nums; }
 
 .actions { display: flex; flex-direction: column; gap: 10px; }
+/* Buttons are the app's pressable parts: an ink edge, big round corners, and
+   the lip, which the button sinks onto when pressed. Print is the yellow one. */
 button {
   font: inherit;
   font-weight: 700;
   font-size: 1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-press);
   padding: 11px 14px;
+  min-height: 48px;
   cursor: pointer;
-  border: 1px solid transparent;
+  color: var(--text);
+  border: var(--edge);
+  box-shadow: var(--lip-small);
+  transition: transform 0.1s, box-shadow 0.1s;
 }
-.btn-print { background: var(--pencil); color: var(--pencil-ink); }
+button:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+.btn-print { background: var(--pencil); color: var(--pencil-ink); font-family: var(--font-sheet); font-size: 1.15rem; box-shadow: var(--lip); }
+.btn-print:active:not(:disabled) { transform: translateY(5px); }
 .btn-print:hover { filter: brightness(1.05); }
 .btn-print:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn-shuffle { background: transparent; color: var(--text); border-color: var(--line); }
-.btn-shuffle:hover { border-color: var(--muted); }
+.btn-shuffle { background: var(--surface); }
+.btn-shuffle:hover { background: var(--wall); }
 .print-note { font-size: 0.8rem; color: var(--muted); margin: 0; }
 .brand .cross-link { font-size: 0.88rem; margin: 8px 0 0; }
-.cross-link a, .panel-footer a { color: var(--blue); }
+.brand .cross-link a { color: var(--on-roof); }
+.panel-footer a { color: var(--blue); }
 /* The privacy link, at the very bottom of the panel. margin-top: auto pushes
    it down when the panel is taller than its contents. */
 .panel-footer { font-size: 0.82rem; margin: auto 0 0; }
@@ -224,13 +272,7 @@ button {
 /* While a setting needs fixing, the last good sheet stays up but dimmed, and it
    won't print (see the print rules below), matching the disabled Print button. */
 .preview.stale .sheet-wrap { opacity: 0.4; }
-.page-label {
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 8px;
-}
+.page-label { display: inline-block; font-size: 0.95rem; margin: 0 0 10px; }
 
 /* All sheet sizes are in inches so screen and print match. */
 .paper {
@@ -244,7 +286,10 @@ button {
   flex-direction: column;
   gap: calc(var(--in) * 0.15);
   font-family: var(--font-sheet);
-  box-shadow: 0 1px 2px rgba(15, 25, 40, 0.12), 0 8px 24px rgba(15, 25, 40, 0.10);
+  /* On screen the sheet is drawn like the app's cards: an ink edge and a lip.
+     Both are outside the 8.5 by 11 box, and print turns them off. */
+  outline: var(--edge);
+  box-shadow: 0 8px 0 rgba(23, 32, 43, 0.35);
   overflow: hidden;
 }
 .ws-head {
@@ -327,9 +372,10 @@ button {
   font-weight: 700;
 }
 @media (max-width: 820px) {
-  .app { grid-template-columns: minmax(0, 1fr); }
-  .panel { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 24px 16px; }
-  .preview { padding: 24px 16px 40px; }
+  .app { grid-template-columns: minmax(0, 1fr); --app-pad: 12px; gap: 16px; }
+  .panel { position: static; height: auto; padding: 0 16px 24px; }
+  .brand { margin: 0 -16px; padding: 18px 16px 14px; }
+  .preview { padding: 8px 4px 56px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -343,7 +389,8 @@ button {
    page did not fit: it overflowed onto a second page. */
 @media print {
   @page { size: letter; margin: 0.5in; }
-  html, body { background: #fff; }
+  html, body { background: var(--paper); }
+  .paper { outline: 0; }
   .panel, .page-label { display: none !important; }
   .app { display: block; min-height: 0; }
   .preview { display: block; padding: 0; }
