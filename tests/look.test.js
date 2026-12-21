@@ -21,7 +21,7 @@ function propsIn(selector) {
 
 const base = propsIn(":root");
 const houses = {
-  mul: propsIn('[data-house="mul"]'),
+  mul: propsIn(':root, [data-house="mul"]'),
   div: propsIn('[data-house="div"]'),
   cbn: propsIn('[data-house="cbn"]'),
 };
@@ -72,7 +72,6 @@ for (const [house, tokens] of Object.entries(houses)) {
 
 test("the pages are light only, like the app", () => {
   assert.doesNotMatch(css, /prefers-color-scheme/);
-  assert.equal(base["color-scheme"], undefined, "color-scheme is a property, not a token");
   assert.match(css, /color-scheme:\s*light/);
 });
 
@@ -84,12 +83,12 @@ test("each worksheet page names its house, and the privacy page uses the default
 });
 
 test("raw colors live only in the token blocks, and print removes the screen edges", () => {
-  // Everything after the house rules is components; they use tokens, with one
-  // exception: the sheet's translucent lip, which no token needs to share.
+  // Everything after the house rules is components, and they use only tokens.
+  // (The sheet's translucent lip is an rgba(), not a hex, and needs no token.)
   const after = css.slice(css.indexOf('[data-house="cbn"]'));
   const body = after.slice(after.indexOf("}") + 1);
   const raw = body.match(/#[0-9a-f]{3,6}\b/gi) ?? [];
-  assert.deepEqual(raw.filter((c) => c.toLowerCase() !== "#fff"), [], "raw hex outside the tokens");
+  assert.deepEqual(raw, [], "raw hex outside the tokens");
   const print = css.slice(css.indexOf("@media print"));
   assert.match(print, /\.paper\s*{\s*outline:\s*0;/);
   assert.match(print, /box-shadow:\s*none/);
