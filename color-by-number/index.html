@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Only this site's own files load, and nothing the page holds can be sent anywhere. Scripts and styles written in
+     the page stay allowed, since each page has one of each. tests/policy.test.js holds this. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Color by Number</title>
 <!-- Link previews: group texts and class emails show this title, text, and image. OG URLs must be absolute. -->
